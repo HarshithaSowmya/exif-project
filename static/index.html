@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXIF Privacy Auditor | Cybersecurity Tool</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="scanlines"></div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid">
+    <div class="bg-tile"></div>
+    <div class="bg-tile"></div>
+    <div class="bg-tile"></div>
+    <div class="bg-tile"></div>
+    <div class="bg-tile"></div>
+    <div class="bg-tile"></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">CYBERSECURITY TOOL v2.0</div>
+    <div class="hero-title">
+      <div class="line1">EXIF PRIVACY</div>
+      <div class="line2">AUDITOR</div>
+    </div>
+    <div class="hero-subtitle">
+      DETECT &bull; ANALYZE &bull; <span>NEUTRALIZE</span> &bull; METADATA THREATS
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">METADATA FIELDS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">GPS</div>
+        <div class="stat-label">LOCATION DETECT</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">STRIP CLEAN</div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-primary" onclick="scrollToSection('upload-section')">
+        &#9650; SCAN IMAGE
+      </button>
+      <button class="btn btn-outline" onclick="scrollToSection('how-section')">
+        HOW IT WORKS
+      </button>
+      <button class="btn btn-outline" onclick="scrollToSection('info-section')">
+        ABOUT EXIF
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     UPLOAD SECTION
+     ============================================================ -->
+<section id="upload-section">
+  <div class="section-header">
+    <span class="section-tag">// INITIATE SCAN</span>
+    <h2 class="section-title">UPLOAD <span>IMAGE FILE</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="upload-area" id="upload-area"
+       onclick="document.getElementById('file-input').click()">
+    <input type="file" id="file-input" accept="image/*">
+    <span class="upload-icon">&#9651;</span>
+    <div class="upload-title">DROP IMAGE FILE HERE</div>
+    <div class="upload-subtitle">
+      SUPPORTED FORMATS: JPG / JPEG / PNG / TIFF / HEIC / WEBP
+    </div>
+    <div class="upload-actions" onclick="event.stopPropagation()">
+      <button class="btn btn-primary"
+              onclick="document.getElementById('file-input').click()">
+        SELECT FILE
+      </button>
+      <button class="btn btn-outline" id="clear-btn"
+              onclick="clearAll()" style="display:none">
+        CLEAR
+      </button>
+    </div>
+    <div style="margin-top:16px;">
+      <div class="terminal-line" id="file-status">AWAITING INPUT...</div>
+    </div>
+  </div>
+
+  <div class="loader-wrap" id="loader">
+    <div class="loader-bar"></div>
+    <div class="loader-text">ANALYZING METADATA...</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESULTS SECTION
+     ============================================================ -->
+<div id="results-section"
+     style="max-width:1200px; margin:0 auto; padding:0 20px 80px;">
+  <div class="section-header">
+    <span class="section-tag">// SCAN RESULTS</span>
+    <h2 class="section-title">ANALYSIS <span>REPORT</span></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div id="risk-banner-container"></div>
+  <div class="results-grid" id="overview-grid"></div>
+  <div id="gps-container"></div>
+
+  <div class="exif-table-wrap" id="exif-table-wrap">
+    <div class="tab-switcher">
+      <button class="tab-btn active"
+              onclick="switchTab('tab-exif', this)">EXIF DATA</button>
+      <button class="tab-btn"
+              onclick="switchTab('tab-risks', this)">RISK DETAILS</button>
+    </div>
+    <div class="tab-panel active" id="tab-exif"></div>
+    <div class="tab-panel"        id="tab-risks"></div>
+  </div>
+
+  <div class="action-row" id="action-row"></div>
+</div>
+
+<!-- ============================================================
+     INFO SECTION - Why EXIF is dangerous
+     ============================================================ -->
+<div class="info-section" id="info-section">
+  <div class="info-inner">
+    <div class="section-header">
+      <span class="section-tag">// INTELLIGENCE BRIEFING</span>
+      <h2 class="section-title">WHY <span>EXIF DATA</span> IS DANGEROUS</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="info-cards-grid">
+      <div class="info-card-item" data-num="01">
+        <span class="info-card-icon">&#127757;</span>
+        <div class="info-card-title">LOCATION EXPOSURE</div>
+        <div class="info-card-desc">
+          GPS coordinates embedded in photos reveal your exact location,
+          home address, or daily routine to anyone who receives your image.
+        </div>
+      </div>
+      <div class="info-card-item" data-num="02">
+        <span class="info-card-icon">&#128241;</span>
+        <div class="info-card-title">DEVICE FINGERPRINTING</div>
+        <div class="info-card-desc">
+          Make and model data allows attackers to identify your device,
+          look up known vulnerabilities, and craft targeted exploits.
+        </div>
+      </div>
+      <div class="info-card-item" data-num="03">
+        <span class="info-card-icon">&#128336;</span>
+        <div class="info-card-title">TIMESTAMP ANALYSIS</div>
+        <div class="info-card-desc">
+          Date and time metadata exposes your schedule, timezone, and
+          activity patterns, enabling social engineering attacks.
+        </div>
+      </div>
+      <div class="info-card-item" data-num="04">
+        <span class="info-card-icon">&#128683;</span>
+        <div class="info-card-title">SOFTWARE LEAKAGE</div>
+        <div class="info-card-desc">
+          Software version data reveals unpatched applications that can
+          be exploited and identifies editing tools used to modify images.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     HOW IT WORKS SECTION
+     ============================================================ -->
+<div class="how-section" id="how-section">
+  <div class="how-inner">
+    <div class="section-header">
+      <span class="section-tag">// OPERATION PROTOCOL</span>
+      <h2 class="section-title">HOW IT <span>WORKS</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-title">UPLOAD</div>
+        <div class="step-desc">Select or drag any image file from your device</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-title">ANALYZE</div>
+        <div class="step-desc">Tool extracts all hidden EXIF metadata fields</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-title">ASSESS</div>
+        <div class="step-desc">Risk engine evaluates privacy threats and severity</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-title">REPORT</div>
+        <div class="step-desc">Categorized report with GPS, device, and date info</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-title">NEUTRALIZE</div>
+        <div class="step-desc">Strip all metadata and download a clean safe image</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">EXIF PRIVACY AUDITOR</div>
+    <div class="footer-text">
+      CYBERSECURITY TOOL &bull;
+      ALL PROCESSING DONE LOCALLY &bull;
+      NO DATA STORED
+    </div>
+  </div>
+</footer>
+
+<!-- NOTIFICATION TOAST -->
+<div class="notification" id="notification"></div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
